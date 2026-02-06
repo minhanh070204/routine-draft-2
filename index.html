@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Routine Minimalist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- === WELCOME SCREEN (Overlay) === -->
+        <div id="welcome-screen" class="welcome-screen">
+            <!-- Correct iOS Status Bar for Welcome -->
+            <div class="status-bar" style="position: absolute; top: 0; left: 0; right: 0; background: transparent;">
+                <span class="status-bar-time">9:41</span>
+                <div class="status-bar-icons">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <rect x="12" y="4" width="2" height="8" rx="1" />
+                        <rect x="9" y="6" width="2" height="6" rx="1" />
+                        <rect x="6" y="3" width="2" height="9" rx="1" />
+                        <rect x="3" y="5" width="2" height="7" rx="1" />
+                    </svg>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path
+                            d="M2 8.5C2 7.67 2.67 7 3.5 7h1C5.33 7 6 7.67 6 8.5v6c0 .83-.67 1.5-1.5 1.5h-1c-.83 0-1.5-.67-1.5-1.5v-6zm4.5-3c0-.83.67-1.5 1.5-1.5h1c.83 0 1.5.67 1.5 1.5v9c0 .83-.67 1.5-1.5 1.5H8c-.83 0-1.5-.67-1.5-1.5v-9zm5.5-2c0-.83.67-1.5 1.5-1.5h1c.83 0 1.5.67 1.5 1.5v11c0 .83-.67 1.5-1.5 1.5h-1c-.83 0-1.5-.67-1.5-1.5v-11z" />
+                    </svg>
+                    <svg width="25" height="12" viewBox="0 0 25 12" fill="none" class="battery-icon">
+                        <rect x="0.5" y="0.5" width="21" height="11" rx="2.5" stroke="currentColor" />
+                        <rect x="2" y="2" width="18" height="8" rx="1.5" fill="currentColor" />
+                        <path d="M23 4V8" stroke="currentColor" stroke-linecap="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center h-full w-full p-6">
+                <img src="routine-logo.png" alt="Routine" style="width: 200px; margin-bottom: 60px;">
+                <button id="btn-explore" class="btn" style="background: #000; color: #fff; max-width: 200px;">
+                    KHÁM PHÁ
+                </button>
+            </div>
+        </div>
+
+
+        <!-- === GLOBAL STATUS BAR (For all inner screens) === -->
+        <div class="status-bar">
+            <span class="status-bar-time">9:41</span>
+            <div class="status-bar-icons">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <rect x="12" y="4" width="2" height="8" rx="1" />
+                    <rect x="9" y="6" width="2" height="6" rx="1" />
+                    <rect x="6" y="3" width="2" height="9" rx="1" />
+                    <rect x="3" y="5" width="2" height="7" rx="1" />
+                </svg>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                    <path
+                        d="M2 8.5C2 7.67 2.67 7 3.5 7h1C5.33 7 6 7.67 6 8.5v6c0 .83-.67 1.5-1.5 1.5h-1c-.83 0-1.5-.67-1.5-1.5v-6zm4.5-3c0-.83.67-1.5 1.5-1.5h1c.83 0 1.5.67 1.5 1.5v9c0 .83-.67 1.5-1.5 1.5H8c-.83 0-1.5-.67-1.5-1.5v-9zm5.5-2c0-.83.67-1.5 1.5-1.5h1c.83 0 1.5.67 1.5 1.5v11c0 .83-.67 1.5-1.5 1.5h-1c-.83 0-1.5-.67-1.5-1.5v-11z" />
+                </svg>
+                <svg width="25" height="12" viewBox="0 0 25 12" fill="none" class="battery-icon">
+                    <rect x="0.5" y="0.5" width="21" height="11" rx="2.5" stroke="currentColor" />
+                    <rect x="2" y="2" width="18" height="8" rx="1.5" fill="currentColor" />
+                    <path d="M23 4V8" stroke="currentColor" stroke_linecap="round" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- === VIEW: HOME (Dashboard) === -->
+        <div id="view-home" class="view-section content-scroll">
+            <header class="app-header">
+                <img src="routine-logo.png" alt="Routine">
+            </header>
+
+            <div class="p-6">
+                <!-- Member Card -->
+                <div class="card" style="border: 1px solid #000000;">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-gray">Hạng thành viên</p>
+                            <h2 class="text-xl font-medium uppercase mt-1">Thành viên Bạc</h2>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs uppercase tracking-widest text-gray">Điểm</p>
+                            <p class="text-lg font-bold">1,264</p>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                    <p class="text-xs text-gray mb-4">Cần <span class="text-black font-bold">36 điểm</span> để thăng
+                        hạng Vàng</p>
+
+                    <button class="btn btn-outline" style="font-size: 10px; padding: 10px;"
+                        onclick="switchTab('activities')">
+                        XEM ĐẶC QUYỀN
+                    </button>
+                </div>
+
+                <!-- Collection Teaser -->
+                <div class="flex justify-between items-end mb-4 mt-8">
+                    <h3 class="text-lg font-medium">Bộ sưu tập Tết</h3>
+                    <a href="javascript:switchTab('collections')" class="text-xs uppercase font-bold"
+                        style="border-bottom: 1px solid #000; padding-bottom: 2px;">Xem tất cả</a>
+                </div>
+
+                <div class="flex gap-4" style="overflow-x: auto; padding-bottom: 15px; scroll-behavior: smooth;">
+                    <!-- Product Card 1 -->
+                    <div style="min-width: 160px;">
+                        <img src="https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs mb-1">Áo Polo Nam Trơn Minimal</p>
+                        <p class="text-sm font-bold">390.000đ</p>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div style="min-width: 160px;">
+                        <img src="https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs mb-1">Quần Jeans Slim Fit Blue</p>
+                        <p class="text-sm font-bold">650.000đ</p>
+                    </div>
+                    <!-- Product Card 3 -->
+                    <div style="min-width: 160px;">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs mb-1">Áo Sơ Mi Oxford Stripe</p>
+                        <p class="text-sm font-bold">490.000đ</p>
+                    </div>
+                    <!-- Product Card 4 -->
+                    <div style="min-width: 160px;">
+                        <img src="https://images.unsplash.com/photo-1620327422783-722709f0578b?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs mb-1">Áo Khoác Denim Nam</p>
+                        <p class="text-sm font-bold">790.000đ</p>
+                    </div>
+                </div>
+
+                <!-- Mini Menu -->
+                <div class="grid-2 mt-8">
+                    <div class="card flex flex-col items-center justify-center p-4" onclick="switchTab('activities')">
+                        <span class="material-symbols-outlined mb-2">history</span>
+                        <p class="text-xs font-bold uppercase">Lịch sử điểm</p>
+                    </div>
+                    <div class="card flex flex-col items-center justify-center p-4">
+                        <span class="material-symbols-outlined mb-2">confirmation_number</span>
+                        <p class="text-xs font-bold uppercase">Voucher (3)</p>
+                    </div>
+                </div>
+
+                <!-- Vertical Product Grid Section -->
+                <div class="mt-10">
+                    <h3 class="text-lg font-medium mb-6">Gợi ý cho bạn</h3>
+                    <div class="grid-2">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=600&auto=format&fit=crop"
+                                class="aspect-product mb-2">
+                            <p class="text-xs mb-1">Áo Blazer Nam Casual</p>
+                            <p class="text-sm font-bold">1.250.000đ</p>
+                        </div>
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=600&auto=format&fit=crop"
+                                class="aspect-product mb-2">
+                            <p class="text-xs mb-1">Quần Kaki Nam Ống Đứng</p>
+                            <p class="text-sm font-bold">590.000đ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === VIEW: PRODUCTS === -->
+        <div id="view-products" class="view-section content-scroll hidden">
+            <header class="app-header border-b">
+                <span class="text-sm font-bold uppercase tracking-widest">Sản phẩm</span>
+            </header>
+
+            <div class="p-4">
+                <!-- Tabs -->
+                <div class="category-tabs">
+                    <div class="cat-tab active" data-cat="men" onclick="switchProductCategory('men')">Nam</div>
+                    <div class="cat-tab" data-cat="women" onclick="switchProductCategory('women')">Nữ</div>
+                    <div class="cat-tab" data-cat="collection" onclick="switchProductCategory('collection')">Bộ sưu tập
+                    </div>
+                </div>
+
+                <!-- Men Products -->
+                <div id="prod-men" class="product-list-container grid-2">
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Áo Polo Premium Cotton</p>
+                        <p class="text-sm">450.000₫</p>
+                    </div>
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Quần Chino Slim Fit</p>
+                        <p class="text-sm">590.000₫</p>
+                    </div>
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Blazer Casual Navy</p>
+                        <p class="text-sm">1.250.000₫</p>
+                    </div>
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Áo Sơ Mi Linen White</p>
+                        <p class="text-sm">550.000₫</p>
+                    </div>
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Shorts Kaki Minimal</p>
+                        <p class="text-sm">350.000₫</p>
+                    </div>
+                </div>
+
+                <!-- Women Products -->
+                <div id="prod-women" class="product-list-container grid-2 hidden">
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Váy Lụa Silk Dress</p>
+                        <p class="text-sm">890.000₫</p>
+                    </div>
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Áo Kiểu Peplum White</p>
+                        <p class="text-sm">490.000₫</p>
+                    </div>
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Quần Wide Leg Jeans</p>
+                        <p class="text-sm">650.000₫</p>
+                    </div>
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Chân Váy Xếp Ly</p>
+                        <p class="text-sm">450.000₫</p>
+                    </div>
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Áo Blazer Nữ Form Rộng</p>
+                        <p class="text-sm">1.100.000₫</p>
+                    </div>
+                </div>
+
+                <!-- Collection Products -->
+                <div id="prod-collection" class="product-list-container grid-2 hidden">
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Áo Dài Cách Tân Tết</p>
+                        <p class="text-sm">1.550.000₫</p>
+                    </div>
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1544441893-675973e31d85?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Set Đồ Holiday Special</p>
+                        <p class="text-sm">2.490.000₫</p>
+                    </div>
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Maxi Dress Summer</p>
+                        <p class="text-sm">950.000₫</p>
+                    </div>
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1523381294911-8d3011663a7e?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Denim Jacket Vintage</p>
+                        <p class="text-sm">890.000₫</p>
+                    </div>
+                    <div class="card p-0 border-0">
+                        <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs font-bold">Phụ Kiện Da Cao Cấp</p>
+                        <p class="text-sm">450.000₫</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- === VIEW: ACTIVITIES (Loyalty) === -->
+        <div id="view-activities" class="view-section content-scroll hidden">
+            <header class="app-header border-b">
+                <span class="text-sm font-bold uppercase tracking-widest">Hoạt động</span>
+            </header>
+            <div class="p-6">
+                <!-- 1. Loyalty Dashboard -->
+                <div class="loyalty-card">
+                    <div class="flex justify-between items-end mb-2">
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-gray">Hạng thành viên</p>
+                            <h2 class="text-xl font-bold uppercase mt-1">Thành viên Bạc</h2>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs uppercase tracking-widest text-gray">Điểm tích lũy</p>
+                            <p class="text-2xl font-bold user-points-display">1.264</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-fill loyalty-progress-fill" style="width: 65%;"></div>
+                    </div>
+                    <p class="text-xs text-gray mb-4">Cần thêm <span class="text-black font-bold">36 điểm</span> để
+                        thăng hạng Vàng</p>
+
+                    <button class="btn btn-outline" style="font-size: 11px; padding: 8px;"
+                        onclick="document.getElementById('benefits-section').scrollIntoView({behavior: 'smooth'})">
+                        XEM QUYỀN LỢI
+                    </button>
+                </div>
+
+                <!-- 2. Primary Mission (Sequential Entry Point) -->
+                <div class="mb-8">
+                    <h3 class="text-sm font-extrabold uppercase mb-4 tracking-tight">Thử thách hôm nay</h3>
+                    <div id="primary-mission-container">
+                        <div class="card p-5 flex flex-col items-center text-center border-0 shadow-sm"
+                            style="background: #fdfdfd; border: 1px solid #f0f0f0;">
+                            <div
+                                class="bg-black text-white rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                                <span class="material-symbols-outlined">sports_esports</span>
+                            </div>
+                            <h4 class="font-extrabold text-base mb-1">Chơi 1 Minigame</h4>
+                            <p class="text-xs text-gray mb-4">Hoàn thành để mở khóa chuỗi phần thưởng tiếp theo</p>
+                            <button class="btn" style="width: auto; padding: 12px 32px;"
+                                onclick="switchTab('game-hub')">BẮT ĐẦU NGAY</button>
+                        </div>
+                    </div>
+
+                    <!-- Hidden List for History/Reference -->
+                    <div id="secondary-tasks-list" class="hidden mt-6">
+                        <div class="mission-item completed">
+                            <div class="mission-checkbox"></div>
+                            <div class="mission-content">
+                                <p class="text-sm font-bold">Chơi 1 Minigame</p>
+                                <p class="text-xs text-gray">Đã hoàn thành</p>
+                            </div>
+                            <span class="material-symbols-outlined chevron">check_circle</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Entertainment Shortcut (Optional or kept as secondary) -->
+                <div class="p-4 rounded-2xl bg-black text-white flex justify-between items-center mb-8"
+                    onclick="switchTab('game-hub')" style="cursor: pointer;">
+                    <div>
+                        <p class="text-sm font-bold">Game Center</p>
+                        <p class="text-xs text-gray-400">Khám phá thế giới trò chơi</p>
+                    </div>
+                    <span class="material-symbols-outlined">arrow_forward_ios</span>
+                </div>
+
+                <!-- 4. History (Moved to bottom) -->
+                <h3 class="text-sm font-bold uppercase mb-4">Lịch sử tích lũy</h3>
+                <div class="flex flex-col gap-4 mb-8">
+                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined">shopping_bag</span>
+                            <div>
+                                <p class="text-xs font-bold">Đơn hàng #9910</p>
+                                <p class="text-xs text-gray">Hôm qua</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-success">+120 điểm</span>
+                    </div>
+                </div>
+
+                <!-- Benefits Anchor -->
+                <div id="benefits-section" class="p-4 bg-gray-50 rounded-lg">
+                    <h4 class="font-bold text-sm mb-2">Quyền lợi thành viên</h4>
+                    <ul class="text-xs text-gray list-disc pl-4 space-y-1">
+                        <li>Tích điểm 10% mọi đơn hàng</li>
+                        <li>Quà sinh nhật voucher 200k</li>
+                        <li>Freeship đơn hàng từ 500k</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- === VIEW: GAME HUB === -->
+        <div id="view-game-hub" class="view-section content-scroll hidden">
+            <header class="status-bar">
+                <span class="material-symbols-outlined" onclick="switchTab('activities')"
+                    style="cursor: pointer;">arrow_back_ios</span>
+                <span class="text-sm font-bold uppercase tracking-widest">Trung tâm trò chơi</span>
+            </header>
+            <div class="p-6">
+                <!-- Game 1: Try On -->
+                <div class="card bg-black text-white p-6 mb-4" onclick="switchTab('game-tryon')"
+                    style="cursor: pointer; border: none; background-image: linear-gradient(to bottom right, #222, #000);">
+                    <div class="flex justify-between">
+                        <span class="material-symbols-outlined text-4xl mb-4">accessibility_new</span>
+                        <span class="bg-white text-black text-xs font-bold px-2 py-1 rounded h-fit">+30 điểm</span>
+                    </div>
+                    <h3 class="text-lg font-bold">Thử đồ ảo AI</h3>
+                    <p class="text-xs text-gray-400">Chọn outfit phù hợp nhất với bạn</p>
+                </div>
+
+                <!-- Game 2: Mix & Match -->
+                <div class="card bg-black text-white p-6 mb-4" onclick="switchTab('game-mix')"
+                    style="cursor: pointer; border: none; background-image: linear-gradient(to bottom right, #333, #111);">
+                    <div class="flex justify-between">
+                        <span class="material-symbols-outlined text-4xl mb-4">checkroom</span>
+                        <span class="bg-white text-black text-xs font-bold px-2 py-1 rounded h-fit">+20 điểm</span>
+                    </div>
+                    <h3 class="text-lg font-bold">Mix & Match</h3>
+                    <p class="text-xs text-gray-400">Phối đồ cực chất - Nhận quà ngay</p>
+                </div>
+
+                <!-- Game 3: Lucky Wheel -->
+                <div class="card bg-black text-white p-6" onclick="switchTab('game-wheel')"
+                    style="cursor: pointer; border: none; background-image: linear-gradient(to bottom right, #444, #222);">
+                    <div class="flex justify-between">
+                        <span class="material-symbols-outlined text-4xl mb-4">cyclone</span>
+                        <span class="bg-white text-black text-xs font-bold px-2 py-1 rounded h-fit">QUÀ KHỦNG</span>
+                    </div>
+                    <h3 class="text-lg font-bold">Vòng quay may mắn</h3>
+                    <p class="text-xs text-gray-400">Mỗi ngày 1 lượt quay miễn phí</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- === VIEW: VIRTUAL TRY-ON GAME === -->
+        <div id="view-game-tryon" class="view-section hidden" style="height: 100vh;">
+            <div class="game-screen">
+                <header class="p-4 flex items-center gap-4">
+                    <span class="material-symbols-outlined" onclick="switchTab('game-hub')">close</span>
+                    <span class="text-xs font-bold uppercase">Virtual Try-On</span>
+                </header>
+                <div class="flex-1 flex flex-col items-center justify-center p-6 h-full">
+                    <div
+                        style="width: 250px; height: 450px; background: #222; border-radius: 20px; position: relative; overflow: hidden; border: 2px solid #333;">
+                        <img id="tryon-model"
+                            src="https://images.unsplash.com/photo-1618677603289-0be582d1ca67?q=80&w=600&auto=format&fit=crop"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="absolute bottom-4 left-0 right-0 p-4 flex justify-center gap-2">
+                            <div class="bg-white/10 backdrop-blur-md p-2 rounded-full border border-white/20">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">camera_alt</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full mt-8">
+                        <p class="text-center text-xs text-gray-400 mb-4">Gợi ý Outfit hôm nay</p>
+                        <div class="flex gap-4 overflow-x-auto pb-4">
+                            <img src="https://images.unsplash.com/photo-1594932224010-75f40c332456?q=80&w=600&auto=format&fit=crop"
+                                style="width: 60px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid #fff;"
+                                onclick="finishGame('tryon')">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aec16adcd?q=80&w=600&auto=format&fit=crop"
+                                style="width: 60px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid #333;"
+                                onclick="finishGame('tryon')">
+                            <div class="flex items-center justify-center bg-white/5 border border-dashed border-white/20 rounded-lg"
+                                style="min-width: 60px; height: 80px;">
+                                <span class="material-symbols-outlined">add</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === VIEW: REPLACED OLD MAKEUP WITH MIX & MATCH === -->
+        <div id="view-game-mix" class="view-section hidden" style="height: 100vh;">
+            <div class="game-screen" style="background: #f8f8f8; color: #000;">
+                <header class="p-4 flex items-center gap-4 border-b bg-white">
+                    <span class="material-symbols-outlined" onclick="switchTab('game-hub')">close</span>
+                    <span class="text-xs font-bold uppercase">Mix & Match</span>
+                </header>
+                <div class="p-6 flex flex-col items-center h-full">
+                    <div class="flex-1 w-full flex flex-col justify-center items-center gap-4">
+                        <!-- Top -->
+                        <div class="card bg-white border p-4 w-64 h-64 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=600"
+                                class="w-full h-full object-contain">
+                        </div>
+                        <span class="material-symbols-outlined">add</span>
+                        <!-- Bottom -->
+                        <div class="card bg-white border p-4 w-64 h-64 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?q=80&w=600"
+                                class="w-full h-full object-contain">
+                        </div>
+                    </div>
+                    <button class="btn mt-4" onclick="finishGame('mix')">HOÀN TẤT PHỐI ĐỒ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- === VIEW: LUCKY WHEEL === -->
+        <div id="view-game-wheel" class="view-section hidden" style="height: 100vh;">
+            <div class="game-screen" style="background: #222; color: #fff;">
+                <header class="p-4 flex items-center gap-4">
+                    <span class="material-symbols-outlined" onclick="switchTab('game-hub')">close</span>
+                    <span class="text-xs font-bold uppercase">Vòng quay may mắn</span>
+                </header>
+                <div class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+                    <div
+                        style="width: 300px; height: 300px; border-radius: 50%; border: 8px solid #fee500; display: flex; items-center; justify-center; position: relative;">
+                        <div
+                            style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 50%; background: conic-gradient(#f00 0deg 60deg, #00f 60deg 120deg, #0f0 120deg 180deg, #ff0 180deg 240deg, #f0f 240deg 300deg, #0ff 300deg 360deg); opacity: 0.5;">
+                        </div>
+                        <div style="z-index: 2; margin: auto; font-weight: bold; font-size: 24px;">SPIN</div>
+                    </div>
+                    <p class="mt-8 text-sm text-gray-400">Nhấn nút bên dưới để quay</p>
+                    <button class="btn mt-4 bg-yellow-400 text-black font-bold" onclick="finishGame('wheel')">QUAY
+                        NGAY</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- === REWARD OVERLAY === -->
+        <div id="reward-popup" class="reward-overlay">
+            <span class="material-symbols-outlined"
+                style="font-size: 64px; color: #fee500; margin-bottom: 20px;">stars</span>
+            <h2 class="text-xl font-bold mb-2">CHÚC MỪNG!</h2>
+            <p class="text-sm text-gray mb-6">Bạn vừa nhận được <br><span
+                    class="text-black font-bold reward-points-text">+30 điểm</span></p>
+            <button class="btn" onclick="hideReward()">TIẾP TỤC</button>
+        </div>
+
+        <!-- === VIEW: ACCOUNT === -->
+        <div id="view-account" class="view-section content-scroll hidden">
+            <header class="app-header">
+                <span class="text-sm font-bold uppercase tracking-widest">Tài khoản</span>
+            </header>
+
+            <div class="account-header">
+                <div class="avatar-placeholder" style="overflow: hidden; border: 2px solid #f0f0f0;">
+                    <img src="user-avatar.jpg" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h2 class="text-lg font-bold">Le Minh Anh</h2>
+                <p class="text-sm text-gray">Thành viên Bạc • 1,264 điểm</p>
+            </div>
+
+            <div class="menu-list">
+                <div class="menu-item" onclick="alert('Tính năng đang phát triển')">
+                    <div class="menu-item-left">
+                        <span class="material-symbols-outlined">account_circle</span>
+                        <span>Thông tin cá nhân</span>
+                    </div>
+                    <span class="material-symbols-outlined chevron">chevron_right</span>
+                </div>
+
+                <div class="menu-item" onclick="openFullscreen('view-store-finder')">
+                    <div class="menu-item-left">
+                        <span class="material-symbols-outlined">location_on</span>
+                        <span>Tìm cửa hàng</span>
+                    </div>
+                    <span class="material-symbols-outlined chevron">chevron_right</span>
+                </div>
+
+                <div class="menu-item" onclick="openFullscreen('view-return-policy')">
+                    <div class="menu-item-left">
+                        <span class="material-symbols-outlined">receipt_long</span>
+                        <span>Chính sách đổi trả</span>
+                    </div>
+                    <span class="material-symbols-outlined chevron">chevron_right</span>
+                </div>
+
+                <div class="menu-item" onclick="alert('Tính năng đang phát triển')">
+                    <div class="menu-item-left">
+                        <span class="material-symbols-outlined">settings</span>
+                        <span>Cài đặt</span>
+                    </div>
+                    <span class="material-symbols-outlined chevron">chevron_right</span>
+                </div>
+
+                <div class="menu-item logout" onclick="alert('Đăng xuất thành công')">
+                    <div class="menu-item-left">
+                        <span class="material-symbols-outlined" style="color: #ff3b30;">logout</span>
+                        <span>Đăng xuất</span>
+                    </div>
+                    <span class="material-symbols-outlined chevron">chevron_right</span>
+                </div>
+            </div>
+
+            <div class="p-6 text-center">
+                <p class="text-xs text-gray">Phiên bản 2.4.0 (Minimalist Edition)</p>
+            </div>
+        </div>
+
+        <!-- === VIEW: COLLECTIONS (SEE ALL) === -->
+        <div id="view-collections" class="view-section content-scroll hidden">
+            <header class="status-bar"
+                style="position: sticky; top: 0; background: #fff; display: flex; align-items: center; justify-content: flex-start; gap: 16px;">
+                <span class="material-symbols-outlined" onclick="switchTab('home')"
+                    style="cursor: pointer;">arrow_back_ios</span>
+                <span class="text-sm font-bold uppercase tracking-widest">Bộ sưu tập</span>
+            </header>
+
+            <div class="p-4">
+                <!-- Category Tabs -->
+                <div class="flex gap-2 mb-6" style="overflow-x: auto; padding-bottom: 8px;">
+                    <div class="category-tab active">Bộ sưu tập Tết</div>
+                    <div class="category-tab">Thời trang Nam</div>
+                    <div class="category-tab">Thời trang Nữ</div>
+                    <div class="category-tab">Phụ kiện</div>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Flash Sale Item 1 -->
+                    <div style="position: relative;">
+                        <span class="discount-badge">-30%</span>
+                        <img src="https://images.unsplash.com/photo-1618677603289-0be582d1ca67?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs">Áo Sơ Mi Linen Cổ Trụ</p>
+                        <div class="flex items-center mt-1">
+                            <span class="price-old">790k</span>
+                            <span class="price-new">550k</span>
+                        </div>
+                    </div>
+                    <!-- Flash Sale Item 2 -->
+                    <div style="position: relative;">
+                        <span class="discount-badge">-15%</span>
+                        <img src="https://images.unsplash.com/photo-1594932224010-75f40c332456?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs">Áo Linen Form Rộng</p>
+                        <div class="flex items-center mt-1">
+                            <span class="price-old">695k</span>
+                            <span class="price-new">590k</span>
+                        </div>
+                    </div>
+                    <!-- Flash Sale Item 3 -->
+                    <div style="position: relative;">
+                        <span class="discount-badge">-20%</span>
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aec16adcd?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs">Áo Khoác Nam Streetwear</p>
+                        <div class="flex items-center mt-1">
+                            <span class="price-old">1.100k</span>
+                            <span class="price-new">850k</span>
+                        </div>
+                    </div>
+                    <!-- Flash Sale Item 4 -->
+                    <div style="position: relative;">
+                        <span class="discount-badge">SALE</span>
+                        <img src="https://images.unsplash.com/photo-1583073600538-f219abfb24b1?q=80&w=600&auto=format&fit=crop"
+                            class="aspect-product mb-2">
+                        <p class="text-xs">Áo Dài Cách Tân Tết</p>
+                        <div class="flex items-center mt-1">
+                            <span class="price-old">1.250k</span>
+                            <span class="price-new">990k</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === BOTTOM NAVIGATION (Fixed) === -->
+        <nav class="bottom-nav">
+            <a href="#home" class="nav-item active">
+                <span class="material-symbols-outlined">home</span>
+                <span>Trang chủ</span>
+            </a>
+            <a href="#products" class="nav-item">
+                <span class="material-symbols-outlined">checkroom</span>
+                <span>Sản phẩm</span>
+            </a>
+            <a href="#activities" class="nav-item">
+                <span class="material-symbols-outlined">analytics</span>
+                <span>Hoạt động</span>
+            </a>
+            <a href="#account" class="nav-item">
+                <span class="material-symbols-outlined">person</span>
+                <span>Tài khoản</span>
+            </a>
+        </nav>
+
+    </div> <!-- End App Container -->
+
+    <!-- === MODALS & OVERLAYS === -->
+
+    <!-- Store Finder View -->
+    <div id="view-store-finder" class="fullscreen-view">
+        <div class="fullscreen-container">
+            <header class="modal-header">
+                <span class="material-symbols-outlined back-btn"
+                    onclick="closeFullscreen('view-store-finder')">close</span>
+                <span class="text-sm font-bold uppercase tracking-widest">Tìm cửa hàng</span>
+            </header>
+            <div class="modal-content-inner">
+                <div class="form-group">
+                    <label class="form-label">Vị trí của bạn</label>
+                    <input type="text" id="store-search-input" placeholder="Nhập quận/huyện hoặc thành phố..."
+                        class="form-input">
+                </div>
+                <button class="btn" onclick="searchStore()">TÌM KIẾM CỬA HÀNG</button>
+
+                <div id="store-results" class="mt-8">
+                    <!-- Results injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Store Booking View -->
+    <div id="view-store-booking" class="fullscreen-view">
+        <div class="fullscreen-container">
+            <header class="modal-header">
+                <span class="material-symbols-outlined back-btn"
+                    onclick="closeFullscreen('view-store-booking')">arrow_back</span>
+                <span class="text-sm font-bold uppercase tracking-widest">Đặt lịch hẹn</span>
+            </header>
+            <div class="modal-content-inner">
+                <h3 class="font-bold text-lg mb-1">Routine Aeon Mall Hà Đông</h3>
+                <p class="text-xs text-gray mb-8">Vui lòng điền thông tin để được phục vụ tốt nhất</p>
+
+                <div class="form-group">
+                    <label class="form-label">Chọn ngày ghé thăm</label>
+                    <input type="date" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Chọn khung giờ</label>
+                    <select class="form-input">
+                        <option>Sáng (09:00 - 12:00)</option>
+                        <option>Chiều (13:00 - 17:00)</option>
+                        <option>Tối (18:00 - 21:00)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Ghi chú thêm (Tùy chọn)</label>
+                    <textarea class="form-input" placeholder="Ví dụ: Tôi muốn thử mẫu Denim mới nhất..."
+                        style="height: 100px; resize: none;"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer-btns">
+                <button class="btn" onclick="confirmBooking()">XÁC NHẬN ĐẶT LỊCH</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-return-policy" class="fullscreen-view">
+        <div class="fullscreen-container">
+            <header class="modal-header">
+                <span class="material-symbols-outlined back-btn"
+                    onclick="closeFullscreen('view-return-policy')">close</span>
+                <span class="text-sm font-bold uppercase tracking-widest">Chính sách đổi trả</span>
+            </header>
+            <div class="modal-content-inner">
+                <div class="p-4 bg-gray-50 rounded-xl mb-6">
+                    <p class="text-xs text-gray italic">Cập nhật mới nhất: 06/02/2026</p>
+                </div>
+                <h3 class="font-bold text-black text-base mb-2">1. Thời gian đổi trả</h3>
+                <p class="text-sm text-gray mb-6 leading-relaxed">Quý khách có thể đổi trả hàng trong vòng 30 ngày kể từ
+                    ngày nhận hàng thành công. Áp dụng cho tất cả sản phẩm nguyên giá.</p>
+
+                <h3 class="font-bold text-black text-base mb-2">2. Điều kiện đổi trả</h3>
+                <ul class="text-sm text-gray mb-6 pl-4 space-y-2">
+                    <li>Sản phẩm còn nguyên tem mác, chưa qua sử dụng, giặt tẩy.</li>
+                    <li>Có hóa đơn mua hàng hoặc thông tin đơn hàng trên App.</li>
+                    <li>Sản phẩm không thuộc nhóm đồ lót, phụ kiện (vớ, trang sức).</li>
+                </ul>
+
+                <h3 class="font-bold text-black text-base mb-2">3. Quy trình hoàn tiền</h3>
+                <p class="text-sm text-gray mb-8 leading-relaxed">Mang sản phẩm đến cửa hàng gần nhất hoặc gửi bưu điện
+                    về kho trung tâm. Phí vận chuyển do Routine hỗ trợ nếu lỗi từ nhà sản xuất.</p>
+            </div>
+            <div class="modal-footer-btns">
+                <button class="btn btn-outline" style="flex: 1;" onclick="closeFullscreen('view-return-policy')">ĐỒNG
+                    Ý</button>
+                <button class="btn" style="flex: 1.5;"
+                    onclick="closeFullscreen('view-return-policy'); switchTab('products');">MUA HÀNG NGAY</button>
+            </div>
+        </div>
+
+        <!-- REWARD CENTER MODAL -->
+        <div id="view-reward-center" class="fullscreen-view">
+            <div class="fullscreen-container">
+                <header class="modal-header">
+                    <span class="material-symbols-outlined back-btn"
+                        onclick="closeFullscreen('view-reward-center')">close</span>
+                    <span class="text-sm font-extrabold uppercase tracking-widest">Phần thưởng & Thử thách</span>
+                </header>
+                <div class="modal-content-inner">
+                    <div class="text-center mb-10">
+                        <div class="inline-block p-4 rounded-full bg-yellow-50 mb-4">
+                            <span class="material-symbols-outlined text-yellow-500"
+                                style="font-size: 48px;">workspace_premium</span>
+                        </div>
+                        <h2 class="text-xl font-extrabold mb-2">Tuyệt vời!</h2>
+                        <p class="text-sm text-gray">Bạn đã hoàn thành Minigame. Tiếp tục khám phá để nhận thêm điểm
+                            thưởng cực khủng!</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="card p-4 flex items-center justify-between border-0 shadow-sm"
+                            style="background: #f9f9f9; cursor: pointer; display: flex; align-items: center; justify-content: space-between; width: 100%; border-radius: 16px; margin-bottom: 12px;"
+                            onclick="closeFullscreen('view-reward-center'); switchTab('game-tryon')">
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <div
+                                    style="width: 48px; height: 48px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                                    <span class="material-symbols-outlined">accessibility_new</span>
+                                </div>
+                                <div style="text-align: left;">
+                                    <p class="font-extrabold" style="font-size: 14px; margin-bottom: 2px;">Thử đồ ảo 1
+                                        lần</p>
+                                    <p class="text-green-600" style="font-size: 12px; font-weight: 700;">+30 điểm</p>
+                                </div>
+                            </div>
+                            <span class="material-symbols-outlined" style="color: #ccc;">chevron_right</span>
+                        </div>
+
+                        <div class="card p-4 flex items-center justify-between border-0 shadow-sm"
+                            style="background: #f9f9f9; cursor: pointer; display: flex; align-items: center; justify-content: space-between; width: 100%; border-radius: 16px; margin-bottom: 12px;"
+                            onclick="closeFullscreen('view-reward-center'); switchTab('products')">
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <div
+                                    style="width: 48px; height: 48px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                                    <span class="material-symbols-outlined">shopping_cart</span>
+                                </div>
+                                <div style="text-align: left;">
+                                    <p class="font-extrabold" style="font-size: 14px; margin-bottom: 2px;">Mua sắm bất
+                                        kỳ</p>
+                                    <p class="text-green-600" style="font-size: 12px; font-weight: 700;">+100 điểm</p>
+                                </div>
+                            </div>
+                            <span class="material-symbols-outlined" style="color: #ccc;">chevron_right</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer-btns">
+                    <button class="btn btn-outline" style="flex: 1;" onclick="closeFullscreen('view-reward-center')">ĐỂ
+                        SAU</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast">
+            <span class="material-symbols-outlined text-green-400">check_circle</span>
+            <span>Thành công!</span>
+        </div>
+
+        <script src="main.js"></script>
+</body>
+
+</html>
